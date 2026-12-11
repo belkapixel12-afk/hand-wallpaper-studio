@@ -59,7 +59,21 @@ body.immersive { overflow: hidden; }
 .workspace-toolbar button, .immersive .drag-menu { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-weight:650; letter-spacing:0; }
 @media(max-width:600px) { .immersive .movebar { align-items:stretch; flex-direction:column; } .immersive .movebar label, .immersive .movebar select { max-width:none; width:100%; } }
 
-</style></head><body><canvas id="ambient" aria-hidden="true"></canvas><div class="workspace-toolbar" aria-label="Управление просмотром"><button id="togglePanel" type="button" aria-controls="settingsPanel" aria-expanded="false">Настройки</button><span class="spacer"></span><button id="nativeFull" type="button">Весь экран</button><button id="exitImmersive" type="button">Выйти из режима</button></div><main class="app"><header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true">+</div><div><div class="eyebrow">Wallpaper studio / 01</div><strong>Между руками</strong></div></div><div class="header-tools"><button id="enterImmersive" class="workspace-enter" type="button" hidden>Развернуть редактор</button><div class="top-note">НАСТРОЙКИ ОСТАЮТСЯ НА УСТРОЙСТВЕ</div><button id="uiTheme" class="theme-toggle" type="button" aria-label="Переключить тему меню" title="Переключить тему меню"></button></div></header><div class="workspace"><section class="stage" aria-label="Предпросмотр обоев"><div class="stage-head"><div><div class="eyebrow">Живой предпросмотр</div><h1>Пространство между</h1></div><span class="tag" id="resolutionLabel">1080 × 1920</span></div><div class="movebar"><label for="dragTarget">Перетаскивай элементы по холсту</label><select id="dragTarget" aria-label="Выбрать элемент для перемещения"><option value="auto">Автовыбор</option><option value="left">Левая рука</option><option value="right">Правая рука</option><option value="pl">Левое облако</option><option value="pr">Правое облако</option></select></div><div class="preview-wrap"><canvas tabindex="0" id="canvas" width="1080" height="1920" aria-label="Предпросмотр настраиваемых обоев с двумя руками"></canvas></div><div class="stage-foot"><span>Удерживай и перемещай руку или облако.</span><span id="previewHint">Выбери элемент и двигай стрелками на клавиатуре.</span></div></section><aside class="side" id="settingsPanel"><button class="drag-menu" id="dragMenu" type="button" aria-label="Переместить настройки: перетащите или используйте стрелки">⋮⋮ &nbsp; Перетащи меню <span aria-hidden="true">↔</span></button><div class="side-head"><div class="eyebrow">Редактор</div><h2>Настрой под себя</h2><p>Меняй параметры — результат виден сразу.</p><div class="menu-width-control"><label for="menuWidth">Ширина меню <output id="menuWidthOut"></output></label><input type="range" id="menuWidth" min="300" max="640" step="10" value="400" aria-label="Ширина бокового меню"></div></div><div class="side-scroll" tabindex="0" aria-label="Настройки обоев, прокручиваемая область"><div class="sections"><details open><summary>Формат и цвет</summary><div class="section"><div class="field"><label for="preset">Размер обоев</label><select id="preset"><option value="1080x1920">Телефон · 1080 × 1920</option><option value="1440x2560">Телефон · 1440 × 2560</option><option value="1080x2340">Телефон · 1080 × 2340</option><option value="1920x1080">Компьютер · 1920 × 1080</option><option value="2560x1440">Компьютер · 2560 × 1440</option><option value="custom">Свой размер</option></select></div><div class="number-row"><div class="field"><label for="w">Ширина, px</label><input id="w" type="number" min="320" max="4096" value="1080"></div><div class="field"><label for="h">Высота, px</label><input id="h" type="number" min="320" max="4096" value="1920"></div></div><div class="field"><div class="row-label">Вариант</div><div class="choices"><button id="light" type="button" class="active" aria-pressed="true">Светлый</button><button id="dark" type="button" aria-pressed="false">Тёмный</button></div></div></div></details><details open><summary>Руки</summary><div class="section"><p class="hint">Выбери стену и переворот. Руки можно передвигать по холсту.</p><div class="smalltitle">Левая рука</div><div class="field"><label for="lWall">Стена</label><select id="lWall"><option value="left">Слева</option><option value="right">Справа</option><option value="top">Сверху</option><option value="bottom">Снизу</option></select></div><div class="field"><label><input id="lFlip" type="checkbox"> Перевернуть руку</label></div><div id="leftControls"></div><div class="smalltitle">Правая рука</div><div class="field"><label for="rWall">Стена</label><select id="rWall"><option value="left">Слева</option><option value="right">Справа</option><option value="top">Сверху</option><option value="bottom">Снизу</option></select></div><div class="field"><label><input id="rFlip" type="checkbox"> Перевернуть руку</label></div><div id="rightControls"></div></div></details><details><summary>Частицы</summary><div class="section"><div id="particleControls"></div><div class="smalltitle">Облако слева</div><div id="particleLeft"></div><div class="smalltitle">Облако справа</div><div id="particleRight"></div></div></details><details><summary>Декор</summary><div class="section"><div class="choices"><button type="button" id="addMoon">+ Луна</button><button type="button" id="addZombie">+ Зомби</button></div><p class="hint">Добавь луну, зомби или свой файл. Перетаскивай декор на холсте.</p><div class="field"><label for="decoFile">Своя картинка или GIF</label><input type="file" id="decoFile" accept="image/png,image/jpeg,image/webp,image/gif"></div><div class="field"><label for="decoList">Выбранный декор</label><select id="decoList"></select></div><div id="decoSettings" hidden><div class="field"><label for="decoSize">Размер <output id="decoSizeOut"></output></label><input id="decoSize" type="range" min="2" max="100" value="20"></div><div id="moonRow" class="field"><label for="decoPhase">Фаза луны</label><select id="decoPhase"><option value="0">Новолуние</option><option value="1">Растущий серп</option><option value="2">Первая четверть</option><option value="3">Растущая луна</option><option value="4">Полнолуние</option><option value="5">Убывающая луна</option><option value="6">Последняя четверть</option><option value="7">Убывающий серп</option></select></div><div class="field"><label for="decoColor">Цвет</label><input type="color" id="decoColor"></div><div id="tintRow" class="field"><label><input type="checkbox" id="decoTint"> Окрасить</label></div><div class="field"><label><input type="checkbox" id="decoFlip"> Отзеркалить</label></div><div class="field"><label for="decoSpeed">Скорость <output id="decoSpeedOut"></output></label><input type="range" id="decoSpeed" min="0" max="4" step="0.1" value="1"></div><button type="button" class="secondary" id="deleteDeco">Удалить декор</button></div><p class="hint">Файлы хранятся только в этом браузере. GIF: до 160 кадров, 25 млн пикселей суммарно.</p></div></details></div><div class="actions"><button id="png" type="button" class="primary">Скачать PNG</button><button id="gif" type="button" class="secondary">Скачать анимацию GIF</button><button id="video" type="button" class="secondary">Записать видео · 4 сек.</button><button id="reset" type="button" class="secondary">Сбросить настройки</button><p class="hint">GIF: бесшовный цикл с частотой исходника, до 4 Мп. При несовместимых скоростях настрой их ближе друг к другу. Видео сохраняется в WebM. Для живых обоев может понадобиться приложение.</p><div id="status" class="status" role="status" aria-live="polite"></div></div></div></aside></div></main><div class="playground" aria-hidden="true"></div><script>
+/* Resize grips stay inside the panel, so they work with mouse and touch. */
+.resize-edge { display:none; }
+.immersive .resize-edge { display:block; position:absolute; z-index:3; touch-action:none; }
+.immersive .resize-e, .immersive .resize-w { top:12px; bottom:12px; width:10px; cursor:ew-resize; }
+.immersive .resize-e { right:0; } .immersive .resize-w { left:0; }
+.immersive .resize-n, .immersive .resize-s { left:12px; right:12px; height:10px; cursor:ns-resize; }
+.immersive .resize-n { top:0; } .immersive .resize-s { bottom:0; }
+.immersive .resize-edge:focus-visible { outline:2px solid #2783de; outline-offset:-3px; }
+.immersive .resize-e::after, .immersive .resize-w::after { content:""; position:absolute; top:45%; height:30px; width:3px; background:var(--muted); border-radius:3px; opacity:.6; }
+.immersive .resize-e::after {right:2px} .immersive .resize-w::after {left:2px}
+.immersive .resize-s::after { content:""; position:absolute; left:calc(50% - 15px); bottom:2px; width:30px; height:3px; background:var(--muted); border-radius:3px; opacity:.6; }
+.immersive .side {max-height:calc(100dvh - 70px)}
+.immersive .drag-menu {font-size:12px}
+
+</style></head><body><canvas id="ambient" aria-hidden="true"></canvas><div class="workspace-toolbar" aria-label="Управление просмотром"><button id="togglePanel" type="button" aria-controls="settingsPanel" aria-expanded="false">Настройки</button><span class="spacer"></span><button id="nativeFull" type="button">Весь экран</button><button id="exitImmersive" type="button">Выйти из режима</button></div><main class="app"><header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true">+</div><div><div class="eyebrow">Wallpaper studio / 01</div><strong>Между руками</strong></div></div><div class="header-tools"><button id="enterImmersive" class="workspace-enter" type="button" hidden>Развернуть редактор</button><div class="top-note">НАСТРОЙКИ ОСТАЮТСЯ НА УСТРОЙСТВЕ</div><button id="uiTheme" class="theme-toggle" type="button" aria-label="Переключить тему меню" title="Переключить тему меню"></button></div></header><div class="workspace"><section class="stage" aria-label="Предпросмотр обоев"><div class="stage-head"><div><div class="eyebrow">Живой предпросмотр</div><h1>Пространство между</h1></div><span class="tag" id="resolutionLabel">1080 × 1920</span></div><div class="movebar"><label for="dragTarget">Перетаскивай элементы по холсту</label><select id="dragTarget" aria-label="Выбрать элемент для перемещения"><option value="auto">Автовыбор</option><option value="left">Левая рука</option><option value="right">Правая рука</option><option value="pl">Левое облако</option><option value="pr">Правое облако</option></select></div><div class="preview-wrap"><canvas tabindex="0" id="canvas" width="1080" height="1920" aria-label="Предпросмотр настраиваемых обоев с двумя руками"></canvas></div><div class="stage-foot"><span>Удерживай и перемещай руку или облако.</span><span id="previewHint">Выбери элемент и двигай стрелками на клавиатуре.</span></div></section><aside class="side" id="settingsPanel"><button class="drag-menu" id="dragMenu" type="button" aria-label="Перетащите меню или нажмите дважды, чтобы закрыть">⋮⋮ &nbsp; Перетащи · 2 нажатия — закрыть <span aria-hidden="true">↔</span></button><div class="side-head"><div class="eyebrow">Редактор</div><h2>Настрой под себя</h2><p>Меняй параметры — результат виден сразу.</p><div class="menu-width-control"><label for="menuWidth">Ширина меню <output id="menuWidthOut"></output></label><input type="range" id="menuWidth" min="300" max="640" step="10" value="400" aria-label="Ширина бокового меню"></div></div><div class="side-scroll" tabindex="0" aria-label="Настройки обоев, прокручиваемая область"><div class="sections"><details open><summary>Формат и цвет</summary><div class="section"><div class="field"><label for="preset">Размер обоев</label><select id="preset"><option value="1080x1920">Телефон · 1080 × 1920</option><option value="1440x2560">Телефон · 1440 × 2560</option><option value="1080x2340">Телефон · 1080 × 2340</option><option value="1920x1080">Компьютер · 1920 × 1080</option><option value="2560x1440">Компьютер · 2560 × 1440</option><option value="custom">Свой размер</option></select></div><div class="number-row"><div class="field"><label for="w">Ширина, px</label><input id="w" type="number" min="320" max="4096" value="1080"></div><div class="field"><label for="h">Высота, px</label><input id="h" type="number" min="320" max="4096" value="1920"></div></div><div class="field"><div class="row-label">Вариант</div><div class="choices"><button id="light" type="button" class="active" aria-pressed="true">Светлый</button><button id="dark" type="button" aria-pressed="false">Тёмный</button></div></div></div></details><details open><summary>Руки</summary><div class="section"><p class="hint">Выбери стену и переворот. Руки можно передвигать по холсту.</p><div class="smalltitle">Левая рука</div><div class="field"><label for="lWall">Стена</label><select id="lWall"><option value="left">Слева</option><option value="right">Справа</option><option value="top">Сверху</option><option value="bottom">Снизу</option></select></div><div class="field"><label><input id="lFlip" type="checkbox"> Перевернуть руку</label></div><div id="leftControls"></div><div class="smalltitle">Правая рука</div><div class="field"><label for="rWall">Стена</label><select id="rWall"><option value="left">Слева</option><option value="right">Справа</option><option value="top">Сверху</option><option value="bottom">Снизу</option></select></div><div class="field"><label><input id="rFlip" type="checkbox"> Перевернуть руку</label></div><div id="rightControls"></div></div></details><details><summary>Частицы</summary><div class="section"><div id="particleControls"></div><div class="smalltitle">Облако слева</div><div id="particleLeft"></div><div class="smalltitle">Облако справа</div><div id="particleRight"></div></div></details><details><summary>Декор</summary><div class="section"><div class="choices"><button type="button" id="addMoon">+ Луна</button><button type="button" id="addZombie">+ Зомби</button></div><p class="hint">Добавь луну, зомби или свой файл. Перетаскивай декор на холсте.</p><div class="field"><label for="decoFile">Своя картинка или GIF</label><input type="file" id="decoFile" accept="image/png,image/jpeg,image/webp,image/gif"></div><div class="field"><label for="decoList">Выбранный декор</label><select id="decoList"></select></div><div id="decoSettings" hidden><div class="field"><label for="decoSize">Размер <output id="decoSizeOut"></output></label><input id="decoSize" type="range" min="2" max="100" value="20"></div><div id="moonRow" class="field"><label for="decoPhase">Фаза луны</label><select id="decoPhase"><option value="0">Новолуние</option><option value="1">Растущий серп</option><option value="2">Первая четверть</option><option value="3">Растущая луна</option><option value="4">Полнолуние</option><option value="5">Убывающая луна</option><option value="6">Последняя четверть</option><option value="7">Убывающий серп</option></select></div><div class="field"><label for="decoColor">Цвет</label><input type="color" id="decoColor"></div><div id="tintRow" class="field"><label><input type="checkbox" id="decoTint"> Окрасить</label></div><div class="field"><label><input type="checkbox" id="decoFlip"> Отзеркалить</label></div><div class="field"><label for="decoSpeed">Скорость <output id="decoSpeedOut"></output></label><input type="range" id="decoSpeed" min="0" max="4" step="0.1" value="1"></div><button type="button" class="secondary" id="deleteDeco">Удалить декор</button></div><p class="hint">Файлы хранятся только в этом браузере. GIF: до 160 кадров, 25 млн пикселей суммарно.</p></div></details></div><div class="actions"><button id="png" type="button" class="primary">Скачать PNG</button><button id="gif" type="button" class="secondary">Скачать анимацию GIF</button><button id="video" type="button" class="secondary">Записать видео · 4 сек.</button><button id="reset" type="button" class="secondary">Сбросить настройки</button><p class="hint">GIF: бесшовный цикл с частотой исходника, до 4 Мп. При несовместимых скоростях настрой их ближе друг к другу. Видео сохраняется в WebM. Для живых обоев может понадобиться приложение.</p><div id="status" class="status" role="status" aria-live="polite"></div></div></div></aside></div></main><div class="playground" aria-hidden="true"></div><script>
 'use strict';
 
 // Sidebar width is independent of wallpaper dimensions and saved locally.
@@ -1213,7 +1227,7 @@ SOFTWARE.
   const toggle = document.getElementById('togglePanel'), full = document.getElementById('nativeFull');
   const exit = document.getElementById('exitImmersive'), enter = document.getElementById('enterImmersive');
   const handle = document.getElementById('dragMenu');
-  let immersive = true, nativeRequested = false;
+  let immersive = true, nativeRequested = false, savedPanelBox = null;
   const setPanel = open => {
     body.classList.toggle('panel-closed', !open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -1228,11 +1242,18 @@ SOFTWARE.
   }
   function setImmersive(on) {
     immersive=on; body.classList.toggle('immersive',on);
-    if (on) { side.insertBefore(bar, side.querySelector('.side-scroll')); setPanel(false); }
-    else { stage.insertBefore(bar, preview); body.classList.remove('panel-closed'); }
+    if (on) {
+      side.insertBefore(bar, side.querySelector('.side-scroll'));
+      if (savedPanelBox) Object.assign(side.style,savedPanelBox);
+      setPanel(false);
+    } else {
+      savedPanelBox=Object.fromEntries(['left','right','top','width','height'].map(k=>[k,side.style[k]]));
+      for(const k of ['left','right','top','width','height']) side.style[k]='';
+      stage.insertBefore(bar, preview); body.classList.remove('panel-closed'); applyMenuWidth();
+    }
     enter.hidden=on; toolbar.setAttribute('aria-hidden',String(!on));
   }
-  toggle.addEventListener('click', () => {setPanel(body.classList.contains('panel-closed')); containPanel();});
+  toggle.addEventListener('click', () => {setPanel(body.classList.contains('panel-closed')); containPanel(); if (!body.classList.contains('panel-closed')) syncMenuWidth(side.getBoundingClientRect().width);});
   enter.addEventListener('click', () => setImmersive(true));
   full.addEventListener('click', async () => {
     try {
@@ -1249,22 +1270,78 @@ SOFTWARE.
     full.textContent=document.fullscreenElement ? 'Уменьшить экран' : 'Весь экран';
     if (!document.fullscreenElement && nativeRequested) { nativeRequested=false; setImmersive(false); }
   });
-  let drag = null;
+  let drag = null, lastTap = -Infinity;
   handle.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    const r=side.getBoundingClientRect(); drag={id:e.pointerId, dx:e.clientX-r.left, dy:e.clientY-r.top};
+    const r=side.getBoundingClientRect(); drag={id:e.pointerId, dx:e.clientX-r.left, dy:e.clientY-r.top, startX:e.clientX, startY:e.clientY, moved:false};
     handle.setPointerCapture(e.pointerId); e.preventDefault();
   });
   handle.addEventListener('pointermove', e => {
     if (!drag || drag.id!==e.pointerId) return;
-    side.style.left=(e.clientX-drag.dx)+'px'; side.style.top=(e.clientY-drag.dy)+'px'; side.style.right='auto'; containPanel();
+    if (Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>8) drag.moved=true;
+    if (drag.moved) { side.style.left=(e.clientX-drag.dx)+'px'; side.style.top=(e.clientY-drag.dy)+'px'; side.style.right='auto'; containPanel(); }
   });
-  for (const evt of ['pointerup','pointercancel','lostpointercapture']) handle.addEventListener(evt, () => { drag=null; });
+  handle.addEventListener('pointerup', e => {
+    if (!drag || drag.id!==e.pointerId) return;
+    const tapped=!drag.moved && Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<=8;
+    drag=null;
+    if (tapped) {
+      const now=performance.now();
+      if(now-lastTap<500) { lastTap=-Infinity; setPanel(false); toggle.focus(); }
+      else lastTap=now;
+    } else lastTap=-Infinity;
+  });
+  for (const evt of ['pointercancel','lostpointercapture']) handle.addEventListener(evt, () => { drag=null; });
   handle.addEventListener('keydown', e => {
     const movement={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
     if (!movement) return; e.preventDefault(); const r=side.getBoundingClientRect();
     side.style.left=(r.left+movement[0])+'px'; side.style.top=(r.top+movement[1])+'px'; side.style.right='auto'; containPanel();
   });
+  function syncMenuWidth(width) {
+    const slider=document.getElementById('menuWidth'), out=document.getElementById('menuWidthOut');
+    slider.max=Math.max(Number(slider.max),Math.ceil(width/10)*10);
+    slider.value=Math.round(width/10)*10;
+    out.textContent=Math.round(width)+' px';
+  }
+  // Adjustable from every edge, including touch; arrow keys work on focused edges.
+  const edges=[['n','верхний','horizontal'],['e','правый','vertical'],['s','нижний','horizontal'],['w','левый','vertical']];
+  const clamp=(x,lo,hi)=>Math.min(Math.max(x,lo),Math.max(lo,hi));
+  function resizePanel(direction, r, dx, dy) {
+    const margin=8, topLimit=62;
+    const minW=Math.min(240,window.innerWidth-2*margin);
+    const minH=Math.min(300,window.innerHeight-topLimit-margin);
+    let {left:x,top:y,width:w,height:h}=r;
+    if(direction==='e') w=clamp(w+dx,minW,window.innerWidth-margin-x);
+    if(direction==='w') { const right=x+w; x=clamp(x+dx,margin,right-minW); w=right-x; }
+    if(direction==='s') h=clamp(h+dy,minH,window.innerHeight-margin-y);
+    if(direction==='n') { const bottom=y+h; y=clamp(y+dy,topLimit,bottom-minH); h=bottom-y; }
+    Object.assign(side.style,{left:x+'px',top:y+'px',right:'auto',width:w+'px',height:h+'px'});
+    syncMenuWidth(w);
+  }
+  for (const [direction,label,orientation] of edges) {
+    const grip=document.createElement('div'); grip.className='resize-edge resize-'+direction;
+    grip.tabIndex=0; grip.setAttribute('role','separator'); grip.setAttribute('aria-orientation',orientation);
+    grip.setAttribute('aria-label',`Изменить размер меню: ${label} край. Используйте стрелки.`);
+    grip.title='Потяни, чтобы изменить размер меню'; side.appendChild(grip);
+    let start=null;
+    grip.addEventListener('pointerdown',e=>{
+      if(!immersive || e.button!==0) return;
+      start={id:e.pointerId,x:e.clientX,y:e.clientY,rect:side.getBoundingClientRect()};
+      grip.setPointerCapture(e.pointerId);e.preventDefault();
+    });
+    grip.addEventListener('pointermove',e=>{
+      if(start&&e.pointerId===start.id) resizePanel(direction,start.rect,e.clientX-start.x,e.clientY-start.y);
+    });
+    for(const event of ['pointerup','pointercancel','lostpointercapture']) grip.addEventListener(event,()=>{start=null});
+    grip.addEventListener('keydown',e=>{
+      const delta={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+      if(!immersive||!delta) return;e.preventDefault();resizePanel(direction,side.getBoundingClientRect(),...delta);
+    });
+  }
+  document.getElementById('menuWidth').addEventListener('input',e=>{
+    if(immersive){ side.style.width=e.target.value+'px'; containPanel(); }
+  });
+
   window.addEventListener('resize', containPanel);
   setImmersive(true);
 })();
